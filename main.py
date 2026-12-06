@@ -2,13 +2,12 @@ import re
 
 class normalGame:
     def __init__(self):
-        self.id = "" # White, Black, Date, Event, and Round
         self.magnusColor = 0 # 0 for white 1 for black
         self.moves = ""
     def __str__(self):
-        return (self.id + " - Color: " + str(self.magnusColor) +" - "+ self.moves)
+        return (str(self.magnusColor) +" "+ self.moves)
     def __repr__(self):
-        return (self.id + " - Color: " + str(self.magnusColor) +" - "+ self.moves)
+        return (str(self.magnusColor) +" "+ self.moves)
 
 def main():
     parseData()
@@ -20,25 +19,20 @@ def isEven(num):
 
 def parseData():
     games = []
-    with open("Carlsen_Edited.txt","w") as newFile:
+    with open("Carlsen_Edited_Just_Moves.txt","w") as newFile:
         with open("Carlsen.txt","r") as file:
             line = file.readline()
             while line and line[0] == "[":
                 newGame = normalGame()
                 #create key identifier for each game
-                event = line[8:-3]
                 file.readline()
                 line = file.readline()
-                date = line[7:-3]
                 line = file.readline()
-                roundNum = line[8:-3]
                 line = file.readline()
-                white = line[8:-3]
                 line = file.readline()
                 black = line[8:-3]
                 if (black == "Carlsen,Magnus") or (black == "Carlsen,M"):
                     newGame.magnusColor = 1
-                newGame.id = white + " vs. " + black + " " + date + " " + event + " Round " + roundNum
                 line = file.readline()
                 result = line[9:-3]
                 resultlen = str.__len__(result)
