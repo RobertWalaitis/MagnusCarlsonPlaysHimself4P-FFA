@@ -6,9 +6,9 @@ class normalGame:
         self.magnusColor = 0 # 0 for white 1 for black
         self.moves = ""
     def __str__(self):
-        return (self.id + " --- Mag color: " + str(self.magnusColor) +" --- "+ self.moves)
+        return (self.id + " - Color: " + str(self.magnusColor) +" - "+ self.moves)
     def __repr__(self):
-        return (self.id + " --- Mag color: " + str(self.magnusColor) +" --- "+ self.moves)
+        return (self.id + " - Color: " + str(self.magnusColor) +" - "+ self.moves)
 
 def main():
     parseData()
