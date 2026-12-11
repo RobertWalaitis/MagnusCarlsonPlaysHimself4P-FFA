@@ -1,4 +1,5 @@
 import re
+import chess.pgn
 
 class normalGame:
     def __init__(self):
@@ -9,51 +10,23 @@ class normalGame:
     def __repr__(self):
         return (str(self.magnusColor) +" "+ self.moves)
 
-def parseData():
-    games = []
-    with open("Carlsen_Edited_Just_Moves.txt","w") as newFile:
-        with open("Carlsen.txt","r") as file:
-            line = file.readline()
-            while line and line[0] == "[":
-                newGame = normalGame()
-                #create key identifier for each game
-                file.readline()
-                line = file.readline()
-                line = file.readline()
-                line = file.readline()
-                line = file.readline()
-                black = line[8:-3]
-                if (black == "Carlsen,Magnus") or (black == "Carlsen,M"):
-                    newGame.magnusColor = 1
-                line = file.readline()
-                result = line[9:-3]
-                resultlen = str.__len__(result)
-                file.readline()
-                file.readline()
-                file.readline()
-                file.readline()
-                line = file.readline()
-                moves = ""
-                while line[((resultlen+1)*-1):-1] != result: #get moves
-                    moves += " " + line.strip()
-                    line = file.readline()
-                moves += " " + line.strip()[:(resultlen*-1)]
-                file.readline()
-                line = file.readline()
-                newGame.moves = moves
-                games.append(newGame)
-        for game in games:#parse moves to keep only magnus's
-            moves = game.moves
-            moveslist = re.split(r"[. ]", moves)
-            moveslist.pop(0)
-            newMoves = ""
-            counter = 1
-            if game.magnusColor:#if black
-                counter = 0
-            for move in moveslist:
-                counter += 1
-                if counter == 3:
+def parseDataFromPGN():
+    with open("Carlsen_Moves.txt","w") as newFile:
+        with open("Carlsen.pgn", encoding = "utf-8") as file:
+
+            while True:
+                game = chess.pgn.read_game(file)
+                if game == None:
+                    break
+                magCol = 0 if ((game.headers["White"] == "Carlsen,M") or (game.headers["White"] == "Carlsen,Magnus")) else 1
+                moves = " ".join(move.uci() for move in game.mainline_moves())
+                toPrint = str(magCol)
+                counter = 1
+                if magCol:#if black
                     counter = 0
-                    newMoves += move + " "
-            game.moves = newMoves[:-1]
-            newFile.write(str(game) + "\n")
+                for move in moves.split(" "):
+                    counter += 1
+                    if counter == 2:
+                        toPrint += " "+move
+                        counter = 0
+                newFile.write(toPrint + "\n")

@@ -1,5 +1,6 @@
+from parser import parseDataFromPGN
 def main():
-    pass
+    parseDataFromPGN()
     #take carlsen moves
     #set the moves up to be sent
     # make all unique matches
